@@ -1,0 +1,1287 @@
+/* ==========================================================================
+   Kompteur — Obsidian Plugin Styles
+   100% native Obsidian theme variables (Light & Dark mode compatible)
+   ========================================================================== */
+
+/* --- Dashboard View --- */
+.kompteur-dashboard {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px 20px 24px;
+	height: 100%;
+	overflow-y: auto;
+	box-sizing: border-box;
+}
+
+.kompteur-dash-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 10px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.kompteur-dash-title-wrap {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.kompteur-dash-logo {
+	display: inline-flex;
+	align-items: center;
+	color: var(--interactive-accent);
+}
+
+.kompteur-dash-title {
+	margin: 0;
+	font-size: 1.35em;
+	font-weight: 700;
+}
+
+.kompteur-dash-count {
+	font-size: 0.8em;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--background-modifier-hover);
+	color: var(--text-muted);
+}
+
+.kompteur-dash-actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.kompteur-dash-new-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 6px 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.kompteur-btn-icon {
+	display: inline-flex;
+	align-items: center;
+}
+
+.kompteur-btn-icon svg {
+	width: 15px;
+	height: 15px;
+}
+
+.kompteur-dash-icon-btn {
+	padding: 6px;
+}
+
+/* --- Filters Toolbar --- */
+.kompteur-dash-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.kompteur-search-wrap {
+	position: relative;
+	flex: 1 1 200px;
+	min-width: 160px;
+	display: flex;
+	align-items: center;
+}
+
+.kompteur-search-icon {
+	position: absolute;
+	left: 9px;
+	display: inline-flex;
+	color: var(--text-faint);
+	pointer-events: none;
+}
+
+.kompteur-search-icon svg {
+	width: 14px;
+	height: 14px;
+}
+
+.kompteur-search-input {
+	width: 100%;
+	padding-left: 30px !important;
+}
+
+.kompteur-filter-select {
+	min-width: 130px;
+}
+
+.kompteur-dash-tags-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.kompteur-dash-tags-bar.is-hidden {
+	display: none;
+}
+
+.kompteur-filter-chip {
+	font-size: 0.8em;
+	padding: 3px 10px;
+	border-radius: 999px;
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-secondary);
+	color: var(--text-muted);
+	cursor: pointer;
+	transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.kompteur-filter-chip:hover {
+	color: var(--text-normal);
+	border-color: var(--interactive-accent);
+}
+
+.kompteur-filter-chip.is-active {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-color: var(--interactive-accent);
+}
+
+/* --- Layouts --- */
+.kompteur-grid,
+.kompteur-embed-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 12px;
+	width: 100%;
+}
+
+.kompteur-list,
+.kompteur-embed-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+}
+
+.kompteur-embed {
+	margin: 10px 0;
+}
+
+.kompteur-embed-single {
+	max-width: 440px;
+}
+
+/* --- Counter Card --- */
+.kompteur-card {
+	--kompteur-accent: var(--interactive-accent);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 14px 16px;
+	border-radius: var(--radius-m, 8px);
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-top: 3px solid var(--kompteur-accent);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+	transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.kompteur-card:hover {
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.kompteur-card-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.kompteur-card-title-group {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	min-width: 0;
+}
+
+.kompteur-category-badge {
+	align-self: flex-start;
+	font-size: 0.72em;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding: 1px 7px;
+	border-radius: 4px;
+	background: color-mix(in srgb, var(--kompteur-accent) 16%, transparent);
+	color: var(--kompteur-accent);
+}
+
+.kompteur-category-badge.is-clickable {
+	cursor: pointer;
+}
+
+.kompteur-category-badge.is-clickable:hover {
+	filter: brightness(1.1);
+}
+
+.kompteur-card-title {
+	font-size: 1em;
+	font-weight: 600;
+	color: var(--text-normal);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.kompteur-card-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	flex-shrink: 0;
+	opacity: 0.65;
+	transition: opacity 120ms ease;
+}
+
+.kompteur-card:hover .kompteur-card-toolbar {
+	opacity: 1;
+}
+
+.kompteur-tool-btn {
+	padding: 4px !important;
+	border-radius: 4px;
+}
+
+.kompteur-tool-btn svg {
+	width: 14px;
+	height: 14px;
+}
+
+.kompteur-danger-icon:hover {
+	color: var(--text-error) !important;
+}
+
+/* --- Card Body & Value --- */
+.kompteur-card-body {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 0;
+}
+
+.kompteur-card-value {
+	font-size: 2em;
+	font-weight: 700;
+	line-height: 1.15;
+	font-variant-numeric: tabular-nums;
+	color: var(--text-normal);
+	padding: 2px 10px;
+	border-radius: var(--radius-s, 6px);
+	transition: background-color 120ms ease;
+	text-align: center;
+	word-break: break-word;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: auto !important;
+}
+
+.kompteur-card-value.is-editable {
+	cursor: pointer;
+}
+
+.kompteur-card-value.is-editable:hover {
+	background: var(--background-modifier-hover) !important;
+}
+
+.kompteur-card-bounds {
+	font-size: 0.75em;
+	color: var(--text-faint);
+}
+
+/* --- Goal Progress Bar --- */
+.kompteur-goal-wrap {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-top: 2px;
+}
+
+.kompteur-goal-meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 0.78em;
+	color: var(--text-muted);
+}
+
+.kompteur-goal-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.kompteur-goal-icon {
+	display: inline-flex;
+	color: var(--color-green, #10b981);
+}
+
+.kompteur-goal-icon svg {
+	width: 13px;
+	height: 13px;
+}
+
+.kompteur-goal-percent {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.kompteur-progress-track {
+	width: 100%;
+	height: 7px;
+	border-radius: 999px;
+	background: var(--background-modifier-border);
+	overflow: hidden;
+}
+
+.kompteur-progress-fill {
+	height: 100%;
+	border-radius: 999px;
+	background: var(--kompteur-accent);
+	transition: width 220ms ease;
+}
+
+.kompteur-goal-wrap.is-reached .kompteur-progress-fill {
+	background: var(--color-green, #10b981);
+}
+
+.kompteur-goal-wrap.is-reached .kompteur-goal-meta {
+	color: var(--color-green, #10b981);
+}
+
+/* --- Tags --- */
+.kompteur-card-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+
+.kompteur-tag-chip {
+	font-size: 0.75em;
+	padding: 2px 7px;
+	border-radius: 999px;
+	background: var(--tag-background, var(--background-modifier-hover));
+	color: var(--tag-color, var(--text-muted));
+}
+
+.kompteur-tag-chip.is-clickable {
+	cursor: pointer;
+}
+
+.kompteur-tag-chip.is-clickable:hover {
+	color: var(--text-normal);
+	background: var(--background-modifier-border);
+}
+
+/* --- Action Buttons --- */
+.kompteur-card-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: auto;
+}
+
+.kompteur-action-btn {
+	flex: 1 1 auto;
+	min-width: 44px;
+	padding: 6px 10px;
+	font-weight: 600;
+	font-size: 0.92em;
+	border-radius: var(--radius-s, 6px);
+	border: 1px solid var(--background-modifier-border);
+	background: var(--interactive-normal);
+	color: var(--text-normal);
+	cursor: pointer;
+	transition: background-color 110ms ease, transform 80ms ease, border-color 110ms ease;
+}
+
+.kompteur-action-btn:hover {
+	background: var(--interactive-hover);
+}
+
+.kompteur-action-btn:active {
+	transform: scale(0.96);
+}
+
+.kompteur-action-btn.is-accent {
+	background: var(--kompteur-accent);
+	color: var(--text-on-accent);
+	border-color: transparent;
+}
+
+.kompteur-action-btn.is-accent:hover {
+	filter: brightness(1.08);
+}
+
+.kompteur-action-btn.is-danger {
+	background: color-mix(in srgb, var(--text-error) 16%, transparent);
+	color: var(--text-error);
+	border-color: color-mix(in srgb, var(--text-error) 35%, transparent);
+}
+
+.kompteur-action-btn.is-danger:hover {
+	background: color-mix(in srgb, var(--text-error) 26%, transparent);
+}
+
+.kompteur-action-btn.has-custom-color:hover {
+	filter: brightness(1.08);
+}
+
+.kompteur-card-date {
+	font-size: 0.72em;
+	color: var(--text-faint);
+	text-align: right;
+	border-top: 1px solid var(--background-modifier-border);
+	padding-top: 6px;
+}
+
+/* --- Compact Card Layout --- */
+.kompteur-card.is-compact {
+	flex-direction: row;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+	padding: 10px 14px;
+	border-top: 1px solid var(--background-modifier-border);
+	border-left: 3px solid var(--kompteur-accent);
+}
+
+.kompteur-card.is-compact .kompteur-card-header {
+	flex: 1 1 150px;
+	align-items: center;
+}
+
+.kompteur-card.is-compact .kompteur-card-body {
+	flex: 0 1 auto;
+	flex-direction: row;
+	align-items: center;
+	gap: 12px;
+	padding: 0;
+}
+
+.kompteur-card.is-compact .kompteur-card-value {
+	font-size: 1.35em;
+	padding: 2px 8px;
+}
+
+.kompteur-card.is-compact .kompteur-goal-wrap {
+	width: 110px;
+	margin-top: 0;
+}
+
+.kompteur-card.is-compact .kompteur-card-actions {
+	flex: 0 0 auto;
+	margin-top: 0;
+}
+
+.kompteur-card.is-compact .kompteur-action-btn {
+	flex: 0 0 auto;
+	padding: 4px 10px;
+	min-width: 36px;
+}
+
+/* --- Empty / Missing States --- */
+.kompteur-empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 40px 20px;
+	border: 1px dashed var(--background-modifier-border);
+	border-radius: var(--radius-m, 8px);
+	color: var(--text-muted);
+	gap: 10px;
+}
+
+.kompteur-empty-icon svg {
+	width: 36px;
+	height: 36px;
+	color: var(--text-faint);
+}
+
+.kompteur-empty-state h3 {
+	margin: 0;
+	color: var(--text-normal);
+}
+
+.kompteur-empty-state p {
+	margin: 0;
+	max-width: 420px;
+}
+
+.kompteur-empty-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 6px;
+}
+
+.kompteur-embed-missing,
+.kompteur-embed-help {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px 14px;
+	border-radius: var(--radius-m, 8px);
+	border: 1px dashed var(--background-modifier-border);
+	background: var(--background-secondary);
+}
+
+.kompteur-embed-missing-header {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.kompteur-embed-missing-icon {
+	display: inline-flex;
+	color: var(--interactive-accent);
+}
+
+.kompteur-embed-missing-title,
+.kompteur-embed-help-title {
+	font-weight: 600;
+	color: var(--text-normal);
+}
+
+.kompteur-embed-missing-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* --- Modals --- */
+.kompteur-modal h2,
+.kompteur-modal h3 {
+	margin-top: 0;
+}
+
+.kompteur-editor-modal {
+	max-width: 600px;
+}
+
+.kompteur-section-title {
+	margin: 14px 0 8px;
+	font-size: 0.9em;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--text-muted);
+}
+
+.kompteur-editor-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+.kompteur-editor-grid-2 {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+.kompteur-editor-grid-3 {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+.kompteur-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.kompteur-field-label {
+	font-size: 0.82em;
+	font-weight: 500;
+	color: var(--text-muted);
+}
+
+.kompteur-field input {
+	width: 100%;
+}
+
+/* Color Swatches */
+.kompteur-color-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin: 10px 0 4px;
+	flex-wrap: wrap;
+}
+
+.kompteur-color-swatches {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.kompteur-color-swatch {
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border-radius: 999px;
+	border: 2px solid transparent;
+	cursor: pointer;
+	transition: transform 110ms ease, border-color 110ms ease;
+}
+
+.kompteur-color-swatch.is-default {
+	background: var(--interactive-accent);
+	opacity: 0.7;
+}
+
+.kompteur-color-swatch:hover {
+	transform: scale(1.12);
+}
+
+.kompteur-color-swatch.is-selected {
+	border-color: var(--text-normal);
+	box-shadow: 0 0 0 2px var(--background-primary);
+	transform: scale(1.12);
+}
+
+.kompteur-color-picker-swatch {
+	position: relative;
+	width: 24px;
+	height: 24px;
+	border-radius: 999px;
+	border: 2px dashed var(--background-modifier-border-hover, var(--text-muted));
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	background: conic-gradient(
+		from 0deg,
+		#ef4444,
+		#f59e0b,
+		#10b981,
+		#06b6d4,
+		#3b82f6,
+		#8b5cf6,
+		#ec4899,
+		#ef4444
+	);
+	transition: transform 110ms ease, border-color 110ms ease;
+}
+
+.kompteur-color-picker-swatch.has-custom {
+	border-style: solid;
+}
+
+.kompteur-color-picker-swatch:hover {
+	transform: scale(1.12);
+}
+
+.kompteur-color-picker-swatch.is-selected {
+	border-style: solid;
+	border-color: var(--text-normal);
+	box-shadow: 0 0 0 2px var(--background-primary);
+	transform: scale(1.12);
+}
+
+.kompteur-picker-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 14px;
+	height: 14px;
+	border-radius: 999px;
+	background: rgba(0, 0, 0, 0.45);
+	color: #ffffff;
+	pointer-events: none;
+}
+
+.kompteur-picker-icon svg {
+	width: 10px;
+	height: 10px;
+}
+
+.kompteur-hidden-color-input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
+	padding: 0;
+	margin: 0;
+	border: none;
+}
+
+/* Action Buttons Editor */
+.kompteur-actions-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.kompteur-action-presets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+
+.kompteur-preset-chip {
+	font-size: 0.75em;
+	padding: 2px 8px;
+	border-radius: 999px;
+	cursor: pointer;
+}
+
+.kompteur-actions-hint {
+	font-size: 0.8em;
+	color: var(--text-muted);
+	margin-bottom: 8px;
+}
+
+.kompteur-actions-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.kompteur-actions-empty {
+	font-size: 0.85em;
+	color: var(--text-faint);
+	font-style: italic;
+	padding: 8px 0;
+}
+
+.kompteur-action-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr auto auto auto;
+	gap: 6px;
+	align-items: center;
+}
+
+.kompteur-action-color-wrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.kompteur-action-color-input {
+	width: 28px;
+	height: 28px;
+	padding: 2px;
+	border-radius: var(--radius-s, 6px);
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-primary);
+	cursor: pointer;
+	opacity: 0.65;
+	transition: opacity 120ms ease, border-color 120ms ease;
+}
+
+.kompteur-action-color-input:hover,
+.kompteur-action-color-input.is-active {
+	opacity: 1;
+	border-color: var(--interactive-accent);
+}
+
+.kompteur-clear-color-btn {
+	padding: 2px !important;
+}
+
+.kompteur-clear-color-btn svg {
+	width: 12px;
+	height: 12px;
+}
+
+.kompteur-action-expr-input.is-invalid {
+	border-color: var(--text-error) !important;
+}
+
+.kompteur-action-row-controls {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.kompteur-add-action-btn {
+	width: 100%;
+	margin-bottom: 12px;
+}
+
+/* Set Value Modal */
+.kompteur-set-current {
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+.kompteur-set-bounds {
+	font-size: 0.82em;
+	color: var(--text-muted);
+	margin-bottom: 10px;
+}
+
+.kompteur-set-form {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.kompteur-set-input {
+	font-size: 1.2em;
+	padding: 8px 10px;
+	width: 100%;
+}
+
+.kompteur-set-hint {
+	font-size: 0.8em;
+	color: var(--text-muted);
+}
+
+.kompteur-set-preview {
+	font-size: 0.92em;
+	font-weight: 600;
+	padding: 6px 10px;
+	border-radius: var(--radius-s, 6px);
+	background: var(--background-secondary);
+	color: var(--interactive-accent);
+}
+
+.kompteur-set-preview.is-error {
+	color: var(--text-error);
+}
+
+/* Modal Footer */
+.kompteur-modal-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+/* Fuzzy Picker */
+.kompteur-picker-title {
+	font-weight: 600;
+}
+
+.kompteur-picker-sub {
+	font-size: 0.82em;
+	color: var(--text-muted);
+}
+
+/* Responsive adjustments */
+@media (max-width: 520px) {
+	.kompteur-editor-grid-2,
+	.kompteur-editor-grid-3 {
+		grid-template-columns: 1fr;
+	}
+
+	.kompteur-action-row {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+/* ==========================================================================
+   Date Calculator & Date Counters
+   ========================================================================== */
+
+.kompteur-card-subvalue {
+	font-size: 0.8em;
+	color: var(--text-muted);
+	text-align: center;
+}
+
+.kompteur-card-date-value {
+	font-size: 1.75em;
+}
+
+.kompteur-kind-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 12px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.kompteur-segmented {
+	display: inline-flex;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-s, 6px);
+	overflow: hidden;
+	background: var(--background-secondary);
+}
+
+.kompteur-seg-btn {
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	padding: 5px 12px;
+	font-size: 0.85em;
+	font-weight: 500;
+	background: transparent;
+	color: var(--text-muted);
+	cursor: pointer;
+}
+
+.kompteur-seg-btn.is-active {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.kompteur-set-date-picker {
+	width: 100%;
+	padding: 6px 10px;
+}
+
+/* Date Calculator Modal */
+.kompteur-date-calc-modal {
+	max-width: 560px;
+}
+
+.kompteur-date-calc-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.kompteur-date-calc-header h2 {
+	margin: 0;
+}
+
+.kompteur-tabs {
+	display: flex;
+	gap: 6px;
+	margin-bottom: 14px;
+	border-bottom: 1px solid var(--background-modifier-border);
+	padding-bottom: 8px;
+}
+
+.kompteur-tab-btn {
+	flex: 1 1 0;
+	padding: 7px 12px;
+	font-weight: 600;
+	border-radius: var(--radius-s, 6px);
+	background: var(--background-secondary);
+	color: var(--text-muted);
+	cursor: pointer;
+}
+
+.kompteur-tab-btn.is-active {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.kompteur-date-calc-body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.kompteur-date-pair-row {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	gap: 8px;
+	align-items: end;
+}
+
+.kompteur-field-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+}
+
+.kompteur-mini-link {
+	background: transparent !important;
+	box-shadow: none !important;
+	border: none !important;
+	padding: 0 4px !important;
+	height: auto !important;
+	font-size: 0.78em;
+	color: var(--interactive-accent);
+	cursor: pointer;
+}
+
+.kompteur-mini-link:hover {
+	text-decoration: underline;
+}
+
+.kompteur-swap-btn {
+	margin-bottom: 3px;
+}
+
+.kompteur-date-offset-top {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 10px;
+	align-items: end;
+}
+
+.kompteur-date-dur-grid {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.kompteur-date-result {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 4px;
+}
+
+.kompteur-date-hero {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 4px;
+	padding: 14px 16px;
+	border-radius: var(--radius-m, 8px);
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-left: 3px solid var(--interactive-accent);
+}
+
+.kompteur-date-hero-main {
+	font-size: 1.55em;
+	font-weight: 700;
+	color: var(--text-normal);
+}
+
+.kompteur-date-hero-sub {
+	font-size: 0.88em;
+	color: var(--text-muted);
+}
+
+.kompteur-date-stats-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.kompteur-date-stat {
+	padding: 8px 12px;
+	border-radius: var(--radius-s, 6px);
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.kompteur-date-stat-label {
+	font-size: 0.78em;
+	color: var(--text-muted);
+}
+
+.kompteur-date-stat-val {
+	font-size: 1.05em;
+	font-weight: 700;
+	color: var(--text-normal);
+	font-variant-numeric: tabular-nums;
+}
+
+.kompteur-date-calc-actions {
+	display: flex;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding-top: 8px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+@media (max-width: 520px) {
+	.kompteur-date-pair-row,
+	.kompteur-date-offset-top {
+		grid-template-columns: 1fr;
+	}
+
+	.kompteur-date-dur-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* ==========================================================================
+   Pure Progress Bar Format (display: progress)
+   ========================================================================== */
+
+.kompteur-embed-progress-single {
+	width: 100%;
+	max-width: 560px;
+}
+
+.kompteur-progress-only {
+	--kompteur-accent: var(--interactive-accent);
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	width: 100%;
+	padding: 6px 2px;
+}
+
+.kompteur-progress-only.is-bare {
+	padding: 2px 0;
+}
+
+.kompteur-progress-only-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 0.86em;
+}
+
+.kompteur-progress-only-title {
+	font-weight: 600;
+	color: var(--text-normal);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.kompteur-progress-only-right {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+.kompteur-progress-only-meta {
+	color: var(--text-muted);
+	font-variant-numeric: tabular-nums;
+	font-size: 0.92em;
+}
+
+.kompteur-progress-only.is-reached .kompteur-progress-only-meta {
+	color: var(--color-green, #10b981);
+	font-weight: 600;
+}
+
+.kompteur-progress-only-tools {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	opacity: 0;
+	transition: opacity 120ms ease;
+}
+
+.kompteur-progress-only:hover .kompteur-progress-only-tools,
+.kompteur-progress-only:focus-within .kompteur-progress-only-tools {
+	opacity: 1;
+}
+
+.kompteur-progress-only-bar {
+	position: relative;
+	width: 100%;
+	height: 20px !important;
+	padding: 0 !important;
+	border-radius: 999px !important;
+	border: 1px solid var(--background-modifier-border) !important;
+	background: var(--background-secondary) !important;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+	overflow: hidden;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.kompteur-progress-only-bar.is-readonly {
+	cursor: default;
+}
+
+.kompteur-progress-only-bar.is-unconfigured {
+	border-style: dashed !important;
+}
+
+.kompteur-progress-only-bar:not(.is-readonly):hover {
+	border-color: var(--kompteur-accent) !important;
+}
+
+.kompteur-progress-only-fill {
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	border-radius: 999px;
+	background: var(--kompteur-accent);
+	transition: width 240ms ease;
+}
+
+.kompteur-progress-only.is-reached .kompteur-progress-only-fill {
+	background: var(--color-green, #10b981);
+}
+
+.kompteur-progress-only-inside {
+	position: relative;
+	z-index: 1;
+	font-size: 0.74em;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	color: var(--text-normal);
+	text-shadow: 0 0 4px var(--background-primary);
+	padding: 0 8px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.kompteur-progress-only-inside.is-muted {
+	font-weight: 500;
+	color: var(--text-muted);
+	text-shadow: none;
+}
+
+/* ==========================================================================
+   Storage Fields & Markdown Registry Preview
+   ========================================================================== */
+
+.kompteur-linked-note-fields {
+	margin-top: 8px;
+}
+
+.kompteur-registry-details {
+	margin: 12px 0;
+	padding: 8px 12px;
+	border-radius: var(--radius-s, 6px);
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-secondary);
+	font-size: 0.85em;
+}
+
+.kompteur-registry-details summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: var(--text-muted);
+}
+
+.kompteur-registry-details pre {
+	margin-top: 8px;
+	max-height: 280px;
+	overflow: auto;
+}

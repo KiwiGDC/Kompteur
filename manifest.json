@@ -1,0 +1,10 @@
+{
+	"id": "kompteur",
+	"name": "Kompteur",
+	"version": "1.0.0",
+	"minAppVersion": "1.5.0",
+	"description": "Système de compteurs personnalisables avec tableau de bord, blocs intégrables dans les notes, objectifs, bornes min/max, catégories et import/export JSON.",
+	"author": "KiwiGDC",
+	"authorUrl": "https://github.com/KiwiGDC/Kompteur",
+	"isDesktopOnly": false
+}
