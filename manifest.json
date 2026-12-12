@@ -3,7 +3,7 @@
 	"name": "Kompteur",
 	"version": "1.0.0",
 	"minAppVersion": "1.5.0",
-	"description": "Système de compteurs personnalisables avec tableau de bord, blocs intégrables dans les notes, objectifs, bornes min/max, catégories et import/export JSON.",
+	"description": "Customizable numeric and date counters with a dashboard view, live Markdown blocks, progress bars, date calculator, and flexible JSON or YAML storage.",
 	"author": "KiwiGDC",
 	"authorUrl": "https://github.com/KiwiGDC/Kompteur",
 	"isDesktopOnly": false

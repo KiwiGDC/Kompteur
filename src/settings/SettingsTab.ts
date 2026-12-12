@@ -17,8 +17,6 @@ export class KompteurSettingTab extends PluginSettingTab {
 		const store = this.plugin.store;
 		const settings = store.getSettings();
 
-		containerEl.createEl("h2", { text: t("settings.title") });
-
 		// --- Language ---
 		new Setting(containerEl)
 			.setName(t("settings.language"))
@@ -124,7 +122,7 @@ export class KompteurSettingTab extends PluginSettingTab {
 			);
 
 		// --- Storage & Markdown Sync ---
-		containerEl.createEl("h3", { text: t("settings.storageHeading") });
+		new Setting(containerEl).setName(t("settings.storageHeading")).setHeading();
 
 		new Setting(containerEl)
 			.setName(t("settings.storageMode"))
@@ -187,7 +185,7 @@ export class KompteurSettingTab extends PluginSettingTab {
 			);
 
 		// --- Data & Import / Export ---
-		containerEl.createEl("h3", { text: t("settings.dataHeading") });
+		new Setting(containerEl).setName(t("settings.dataHeading")).setHeading();
 
 		const total = store.getAll().length;
 		const categoriesCount = store.getCategories().length;

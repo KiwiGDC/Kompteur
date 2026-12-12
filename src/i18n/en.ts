@@ -24,7 +24,7 @@ export const en: TranslationDict = {
 	"cmd.quickSetValue": "Quickly set a counter value",
 	"cmd.exportJson": "Export all counters (JSON)",
 	"cmd.importJson": "Import counters from a JSON file",
-	"cmd.syncStorage": "Sync Kompteur Markdown storage",
+	"cmd.syncStorage": "Sync Markdown storage",
 
 	// Dashboard
 	"dashboard.title": "Kompteur",
@@ -302,7 +302,7 @@ export const en: TranslationDict = {
 	"block.registryDataSummary": "Kompteur YAML data ({count} counter(s))",
 
 	// Settings Tab
-	"settings.title": "Kompteur — Settings",
+	"settings.title": "General",
 	"settings.language": "Interface language",
 	"settings.languageDesc":
 		"Automatically follow Obsidian's language or force Français / English.",

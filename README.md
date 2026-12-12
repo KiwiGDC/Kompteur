@@ -159,3 +159,8 @@ npm run build          # TypeScript check + production bundle (main.js)
 npm test               # Unit & DOM/UI tests (Vitest + happy-dom)
 npm run test:coverage  # Code coverage report (V8)
 ```
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).
+

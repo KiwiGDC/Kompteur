@@ -22,7 +22,7 @@ export const fr = {
 	"cmd.quickSetValue": "Modifier rapidement la valeur d'un compteur",
 	"cmd.exportJson": "Exporter tous les compteurs (JSON)",
 	"cmd.importJson": "Importer des compteurs depuis un fichier JSON",
-	"cmd.syncStorage": "Synchroniser le stockage Markdown Kompteur",
+	"cmd.syncStorage": "Synchroniser le stockage Markdown",
 
 	// Dashboard
 	"dashboard.title": "Kompteur",
@@ -303,7 +303,7 @@ export const fr = {
 	"block.registryDataSummary": "Données YAML Kompteur ({count} compteur(s))",
 
 	// Settings Tab
-	"settings.title": "Kompteur — Paramètres",
+	"settings.title": "Général",
 	"settings.language": "Langue de l'interface",
 	"settings.languageDesc":
 		"Détecte automatiquement la langue d'Obsidian ou force Français / English.",
