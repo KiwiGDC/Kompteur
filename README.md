@@ -6,9 +6,11 @@
 </p>
 
 <p align="left">
+  <a href="https://github.com/KiwiGDC/Kompteur/actions/workflows/ci.yml"><img src="https://github.com/KiwiGDC/Kompteur/actions/workflows/ci.yml/badge.svg?branch=obsidian" alt="CI" /></a>
+  <a href="https://github.com/KiwiGDC/Kompteur/actions/workflows/ci.yml"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/KiwiGDC/Kompteur/badges/coverage.json&style=flat-square" alt="Coverage" /></a>
   <img src="https://img.shields.io/badge/Obsidian-%3E%3D%201.5.0-7C3AED?style=flat-square&logo=obsidian&logoColor=white" alt="Obsidian >= 1.5.0" />
-  <img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Tests-Vitest%20%2B%20happy--dom-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest + happy-dom" />
+  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tests-Vitest%205%20%2B%20happy--dom-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest + happy-dom" />
   <img src="https://img.shields.io/badge/Security-Zero%20eval()-10B981?style=flat-square" alt="Zero eval" />
   <img src="https://img.shields.io/badge/i18n-FR%20%7C%20EN-F59E0B?style=flat-square" alt="i18n FR | EN" />
   <img src="https://img.shields.io/badge/License-MIT-0EA5E9?style=flat-square" alt="MIT License" />

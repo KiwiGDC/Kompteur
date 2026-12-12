@@ -4,7 +4,7 @@ import path from "path";
 export default defineConfig({
 	resolve: {
 		alias: {
-			obsidian: path.resolve(__dirname, "tests/__mocks__/obsidian.ts"),
+			obsidian: path.resolve(import.meta.dirname, "tests/__mocks__/obsidian.ts"),
 		},
 	},
 	test: {
@@ -13,7 +13,7 @@ export default defineConfig({
 		include: ["tests/**/*.test.ts"],
 		coverage: {
 			provider: "v8",
-			reporter: ["text", "html"],
+			reporter: ["text", "html", "json-summary"],
 			include: ["src/**/*.ts"],
 			exclude: ["src/main.ts"],
 		},
