@@ -1,1 +1,19 @@
+# Dependencies
 node_modules/
+
+# Test coverage
+coverage/
+
+# Build output
+main.js
+*.map
+
+# Obsidian local plugin data
+data.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+*.log

@@ -1,5 +1,34 @@
 {
-  "dependencies": {
-    "bootstrap-icons": "^1.10.3"
-    }
+	"name": "kompteur",
+	"version": "1.0.0",
+	"description": "Obsidian plugin for customizable counters with dashboard, Markdown blocks, goals, categories/tags, and JSON import/export.",
+	"main": "main.js",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:coverage": "vitest run --coverage",
+		"coverage:report": "node scripts/coverage-report.mjs",
+		"version": "node version-bump.mjs && git add manifest.json versions.json"
+	},
+	"keywords": [
+		"obsidian",
+		"obsidian-plugin",
+		"counter",
+		"kompteur",
+		"tracker"
+	],
+	"author": "KiwiGDC",
+	"license": "MIT",
+	"devDependencies": {
+		"@types/node": "^22.0.0",
+		"@vitest/coverage-v8": "^5.1.2",
+		"builtin-modules": "^5.5.0",
+		"esbuild": "^0.28.2",
+		"happy-dom": "^21.0.4",
+		"obsidian": "latest",
+		"typescript": "^5.9.3",
+		"vitest": "^5.1.2"
+	}
 }

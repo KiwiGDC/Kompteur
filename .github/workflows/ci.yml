@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main, obsidian]
+  pull_request:
+    branches: [main, obsidian]
+
+permissions:
+  contents: write
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit & DOM tests with coverage
+        run: npm run test:coverage
+
+      - name: Generate CI coverage table & badge JSON
+        run: npm run coverage:report
+
+      - name: Typecheck and build plugin
+        run: npm run build
+
+      - name: Publish dynamic coverage badge to badges branch
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/obsidian')
+        run: |
+          cp coverage/coverage-badge.json /tmp/coverage.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin badges >/dev/null 2>&1; then
+            git fetch origin badges
+            git checkout -B badges origin/badges
+          else
+            git checkout --orphan badges
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          cp /tmp/coverage.json coverage.json
+          git add coverage.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(ci): update coverage badge"
+            git push origin badges
+          fi
