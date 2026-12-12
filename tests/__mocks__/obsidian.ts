@@ -262,11 +262,24 @@ export class FuzzySuggestModal<T> extends Modal {
 export class TAbstractFile {
 	path = "";
 	name = "";
+	vault: unknown = {};
+	parent: unknown = null;
 }
 
 export class TFile extends TAbstractFile {
 	basename = "";
 	extension = "md";
+	stat = { ctime: 0, mtime: 0, size: 0 };
+
+	constructor(path = "") {
+		super();
+		if (path) {
+			this.path = normalizePath(path);
+			const parts = this.path.split("/");
+			this.name = parts[parts.length - 1] ?? "";
+			this.basename = this.name.replace(/\.md$/i, "");
+		}
+	}
 }
 
 export interface WorkspaceLeaf {
@@ -277,26 +290,98 @@ export interface App {
 	vault: {
 		getMarkdownFiles: () => TFile[];
 		getAbstractFileByPath: (path: string) => TAbstractFile | null;
+		read: (file: TFile) => Promise<string>;
+		create: (path: string, data: string) => Promise<TFile>;
+		modify: (file: TFile, data: string) => Promise<void>;
+		createFolder: (path: string) => Promise<void>;
+		trash: (file: TAbstractFile, system: boolean) => Promise<void>;
 	};
 	workspace: {
 		openLinkText: (link: string, source: string, newLeaf: boolean) => Promise<void>;
+	};
+	fileManager: {
+		processFrontMatter: (
+			file: TFile,
+			fn: (frontmatter: Record<string, unknown>) => void
+		) => Promise<void>;
 	};
 	metadataCache: {
 		getFileCache: (file: TFile) => { frontmatter?: Record<string, unknown> } | null;
 	};
 }
 
-export function createMockApp(): App {
+export interface InMemoryVaultState {
+	files: Map<string, { file: TFile; content: string; frontmatter: Record<string, unknown> }>;
+	folders: Set<string>;
+	openedLinks: string[];
+	trashedPaths: string[];
+}
+
+export function createMockApp(): App & { __state: InMemoryVaultState } {
+	const state: InMemoryVaultState = {
+		files: new Map(),
+		folders: new Set(),
+		openedLinks: [],
+		trashedPaths: [],
+	};
+
 	return {
+		__state: state,
 		vault: {
-			getMarkdownFiles: () => [],
-			getAbstractFileByPath: () => null,
+			getMarkdownFiles: () =>
+				Array.from(state.files.values()).map((entry) => entry.file),
+			getAbstractFileByPath: (rawPath: string) => {
+				const p = normalizePath(rawPath);
+				return state.files.get(p)?.file ?? null;
+			},
+			read: async (file: TFile) => {
+				return state.files.get(normalizePath(file.path))?.content ?? "";
+			},
+			create: async (rawPath: string, data: string) => {
+				const p = normalizePath(rawPath);
+				const file = new TFile(p);
+				state.files.set(p, { file, content: data, frontmatter: {} });
+				return file;
+			},
+			modify: async (file: TFile, data: string) => {
+				const p = normalizePath(file.path);
+				const entry = state.files.get(p);
+				if (entry) {
+					entry.content = data;
+				}
+			},
+			createFolder: async (rawPath: string) => {
+				state.folders.add(normalizePath(rawPath));
+			},
+			trash: async (file: TAbstractFile) => {
+				const p = normalizePath(file.path);
+				state.files.delete(p);
+				state.trashedPaths.push(p);
+			},
 		},
 		workspace: {
-			openLinkText: async () => {},
+			openLinkText: async (link: string) => {
+				state.openedLinks.push(link);
+			},
+		},
+		fileManager: {
+			processFrontMatter: async (
+				file: TFile,
+				fn: (frontmatter: Record<string, unknown>) => void
+			) => {
+				const p = normalizePath(file.path);
+				const entry = state.files.get(p);
+				if (entry) {
+					fn(entry.frontmatter);
+				}
+			},
 		},
 		metadataCache: {
-			getFileCache: () => null,
+			getFileCache: (file: TFile) => {
+				const entry = state.files.get(normalizePath(file.path));
+				if (!entry) return null;
+				return { frontmatter: entry.frontmatter };
+			},
 		},
 	};
 }

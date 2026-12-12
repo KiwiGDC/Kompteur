@@ -234,4 +234,106 @@ describe("DOM / UI integration tests", () => {
 
 		child.onunload();
 	});
+
+	it("creates a date counter linked to a YAML note property via CounterEditorModal", async () => {
+		const app = createMockApp() as unknown as App;
+		const store = await createTestStore();
+
+		const modal = new CounterEditorModal(app, store);
+		modal.open();
+
+		// Switch to Date kind
+		const segBtns = modal.contentEl.querySelectorAll<HTMLButtonElement>(".kompteur-seg-btn");
+		segBtns[1].click(); // Date / Décompte
+		segBtns[4].click(); // Progress bar style
+
+		// Fill title
+		const titleInput = modal.contentEl.querySelector<HTMLInputElement>(
+			".setting-item input"
+		)!;
+		titleInput.value = "Départ Vacances";
+		titleInput.dispatchEvent(new Event("input"));
+
+		// Click a date action preset + add button + color swatch
+		modal.contentEl.querySelector<HTMLButtonElement>(".kompteur-preset-chip")?.click();
+		modal.contentEl.querySelector<HTMLButtonElement>(".kompteur-add-action-btn")?.click();
+		const swatches = modal.contentEl.querySelectorAll<HTMLButtonElement>(".kompteur-color-swatch");
+		swatches[2]?.click();
+
+		// Switch storage mode to note-property and fill linked fields
+		const allSelects = Array.from(modal.contentEl.querySelectorAll<HTMLSelectElement>("select"));
+		const storageSelect = allSelects.find((s) =>
+			Array.from(s.options).some((o) => o.value === "note-property")
+		)!;
+		storageSelect.value = "note-property";
+		storageSelect.dispatchEvent(new Event("change"));
+
+		const linkedInputs = modal.contentEl.querySelectorAll<HTMLInputElement>(
+			".kompteur-linked-note-fields input"
+		);
+		linkedInputs[0].value = "Perso/Vacances.md";
+		linkedInputs[0].dispatchEvent(new Event("input"));
+		linkedInputs[1].value = "date_depart";
+		linkedInputs[1].dispatchEvent(new Event("input"));
+
+		// Submit
+		modal.contentEl
+			.querySelector<HTMLButtonElement>(".kompteur-modal-footer .mod-cta")
+			?.click();
+		await Promise.resolve();
+
+		const created = store.getById("depart-vacances");
+		expect(created?.kind).toBe("date");
+		expect(created?.displayStyle).toBe("progress");
+		expect(created?.storageMode).toBe("note-property");
+		expect(created?.linkedNotePath).toBe("Perso/Vacances.md");
+		expect(created?.linkedNoteProperty).toBe("date_depart");
+	});
+
+	it("handles DashboardView empty state, examples loading, category/tag filters, and sorting", async () => {
+		const app = createMockApp() as unknown as App;
+		const store = await createTestStore();
+
+		const leaf = { app } as unknown as WorkspaceLeaf;
+		const view = new KompteurDashboardView(leaf, store);
+		await view.onOpen();
+
+		// Empty state -> click "Charger 3 exemples"
+		expect(view.contentEl.querySelector(".kompteur-empty-state")).not.toBeNull();
+		const emptyBtns = view.contentEl.querySelectorAll<HTMLButtonElement>(
+			".kompteur-empty-actions button"
+		);
+		emptyBtns[1]?.click();
+		await new Promise((r) => setTimeout(r, 20));
+		expect(view.contentEl.querySelectorAll(".kompteur-card")).toHaveLength(3);
+
+		// Click a tag filter chip
+		const tagChips = view.contentEl.querySelectorAll<HTMLButtonElement>(
+			".kompteur-filter-chip"
+		);
+		tagChips[1]?.click();
+		expect(view.contentEl.querySelectorAll(".kompteur-card").length).toBeLessThan(3);
+		tagChips[0]?.click(); // reset to all tags
+
+		// Change sort dropdown
+		const selects = view.contentEl.querySelectorAll<HTMLSelectElement>(
+			".kompteur-filter-select"
+		);
+		selects[1].value = "title-asc";
+		selects[1].dispatchEvent(new Event("change"));
+		selects[1].value = "value-desc";
+		selects[1].dispatchEvent(new Event("change"));
+		selects[1].value = "progress-desc";
+		selects[1].dispatchEvent(new Event("change"));
+
+		// Non-matching search -> click reset filters
+		const search = view.contentEl.querySelector<HTMLInputElement>(".kompteur-search-input")!;
+		search.value = "zzzz-no-match";
+		search.dispatchEvent(new Event("input"));
+		expect(view.contentEl.querySelector(".kompteur-empty-state")).not.toBeNull();
+		view.contentEl.querySelector<HTMLButtonElement>(".kompteur-empty-state button")?.click();
+		expect(view.contentEl.querySelectorAll(".kompteur-card")).toHaveLength(3);
+
+		await view.onClose();
+	});
 });
