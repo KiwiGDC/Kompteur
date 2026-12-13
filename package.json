@@ -1,6 +1,6 @@
 {
 	"name": "kompteur",
-	"version": "1.0.0",
+	"version": "1.0.2",
 	"description": "Obsidian plugin for customizable counters with dashboard, Markdown blocks, goals, categories/tags, and JSON import/export.",
 	"main": "main.js",
 	"scripts": {

@@ -1,7 +1,7 @@
 {
 	"id": "kompteur",
 	"name": "Kompteur",
-	"version": "1.0.0",
+	"version": "1.0.2",
 	"minAppVersion": "1.8.7",
 	"description": "Customizable numeric and date counters with a dashboard view, live Markdown blocks, progress bars, date calculator, and flexible JSON or YAML storage.",
 	"author": "Yghore",

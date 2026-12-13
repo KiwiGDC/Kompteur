@@ -6,7 +6,7 @@
 </p>
 
 <p align="left">
-  <a href="https://github.com/Yghore/Kompteur/actions/workflows/ci.yml"><img src="https://github.com/Yghore/Kompteur/actions/workflows/ci.yml/badge.svg?branch=obsidian" alt="CI" /></a>
+  <a href="https://github.com/Yghore/Kompteur/actions/workflows/ci.yml"><img src="https://github.com/Yghore/Kompteur/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/Yghore/Kompteur/actions/workflows/ci.yml"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Yghore/Kompteur/badges/coverage.json&style=flat-square" alt="Couverture" /></a>
   <img src="https://img.shields.io/badge/Obsidian-%3E%3D%201.8.7-7C3AED?style=flat-square&logo=obsidian&logoColor=white" alt="Obsidian >= 1.8.7" />
   <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
@@ -40,6 +40,10 @@
 ---
 
 ## Installation
+
+### Depuis les releases GitHub
+
+Téléchargez `main.js`, `manifest.json` et `styles.css` depuis la [dernière release GitHub](https://github.com/Yghore/Kompteur/releases/latest), placez-les dans `<votre-coffre>/.obsidian/plugins/kompteur/`, puis activez **Kompteur** dans **Paramètres → Modules complémentaires**.
 
 ### Depuis les sources (build local)
 
