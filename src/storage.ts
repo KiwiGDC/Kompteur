@@ -131,7 +131,7 @@ export class KompteurStorageManager {
 			for (const file of collectFolderNotes(counterFolder)) {
 				const cache = this.app.metadataCache.getFileCache(file);
 				const candidate = counterFromNoteFrontmatter(
-					cache?.frontmatter as Record<string, unknown> | undefined,
+					cache?.frontmatter,
 					file.basename
 				);
 				if (candidate) {
@@ -222,33 +222,36 @@ export class KompteurStorageManager {
 		try {
 			if (existing instanceof TFile) {
 				this.markInternalWrite(path);
-				await this.app.fileManager.processFrontMatter(existing, (fm) => {
-					const keysToReset = [
-						"value",
-						"initialValue",
-						"prefix",
-						"suffix",
-						"decimals",
-						"min",
-						"max",
-						"goal",
-						"dateValue",
-						"initialDate",
-						"startDate",
-						"minDate",
-						"maxDate",
-						"dateDisplayMode",
-						"category",
-						"tags",
-						"color",
-					];
-					for (const k of keysToReset) {
-						if (!(k in nextFm)) {
-							delete fm[k];
+				await this.app.fileManager.processFrontMatter(
+					existing,
+					(fm: Record<string, unknown>) => {
+						const keysToReset = [
+							"value",
+							"initialValue",
+							"prefix",
+							"suffix",
+							"decimals",
+							"min",
+							"max",
+							"goal",
+							"dateValue",
+							"initialDate",
+							"startDate",
+							"minDate",
+							"maxDate",
+							"dateDisplayMode",
+							"category",
+							"tags",
+							"color",
+						];
+						for (const k of keysToReset) {
+							if (!(k in nextFm)) {
+								delete fm[k];
+							}
 						}
+						Object.assign(fm, nextFm);
 					}
-					Object.assign(fm, nextFm);
-				});
+				);
 			} else {
 				await this.ensureParentFolder(path);
 				const yaml = stringifyYaml(nextFm).trimEnd();
@@ -295,9 +298,12 @@ export class KompteurStorageManager {
 				}
 
 				this.markInternalWrite(path);
-				await this.app.fileManager.processFrontMatter(file, (fm) => {
-					fm[prop] = targetValue;
-				});
+				await this.app.fileManager.processFrontMatter(
+					file,
+					(fm: Record<string, unknown>) => {
+						fm[prop] = targetValue;
+					}
+				);
 			}
 		} catch (err) {
 			console.error(
@@ -313,9 +319,7 @@ export class KompteurStorageManager {
 		const file = this.app.vault.getAbstractFileByPath(path);
 		if (!(file instanceof TFile)) return false;
 
-		const fm = this.app.metadataCache.getFileCache(file)?.frontmatter as
-			| Record<string, unknown>
-			| undefined;
+		const fm = this.app.metadataCache.getFileCache(file)?.frontmatter;
 		if (!fm || !(counter.linkedNoteProperty in fm)) return false;
 
 		const rawVal = fm[counter.linkedNoteProperty];
@@ -354,7 +358,7 @@ export class KompteurStorageManager {
 			if (file instanceof TFile) {
 				try {
 					this.markInternalWrite(path);
-					await this.app.vault.trash(file, true);
+					await this.app.fileManager.trashFile(file);
 				} catch (err) {
 					console.error(`[Kompteur] Failed trashing counter note ${path}:`, err);
 				}
@@ -386,9 +390,7 @@ export class KompteurStorageManager {
 
 		const folderPrefix = `${this.getCounterFolderPath()}/`;
 		if (normPath.startsWith(folderPrefix)) {
-			const fm = this.app.metadataCache.getFileCache(file)?.frontmatter as
-				| Record<string, unknown>
-				| undefined;
+			const fm = this.app.metadataCache.getFileCache(file)?.frontmatter;
 			const candidate = counterFromNoteFrontmatter(fm, file.basename);
 			if (candidate) {
 				this.store.mergeExternalCounters([candidate], true);

@@ -183,6 +183,8 @@ describe("Modals, SettingsTab, Card & Block extra coverage", () => {
 		} as unknown as KompteurPlugin;
 
 		const tab = new KompteurSettingTab(app, fakePlugin);
+		const defs = tab.getSettingDefinitions();
+		expect(defs.length).toBeGreaterThan(5);
 		tab.display();
 
 		// Switch language dropdown to English

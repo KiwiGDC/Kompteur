@@ -79,7 +79,7 @@ function renderProgressOnlyCard(
 	stopLivePreviewIntercept(wrap);
 
 	if (counter.color) {
-		wrap.style.setProperty("--kompteur-accent", counter.color);
+		wrap.setCssProps({ "--kompteur-accent": counter.color });
 	}
 
 	let percent = 0;
@@ -223,7 +223,7 @@ function renderProgressOnlyCard(
 	});
 
 	const fill = barBtn.createDiv({ cls: "kompteur-progress-only-fill" });
-	fill.style.width = `${hasTarget ? percent : 0}%`;
+	fill.setCssProps({ width: `${hasTarget ? percent : 0}%` });
 
 	if (!showLabel) {
 		barBtn.createSpan({
@@ -284,7 +284,7 @@ export function renderCounterCard(
 	stopLivePreviewIntercept(card);
 
 	if (counter.color) {
-		card.style.setProperty("--kompteur-accent", counter.color);
+		card.setCssProps({ "--kompteur-accent": counter.color });
 		card.addClass("has-custom-color");
 	}
 
@@ -497,7 +497,7 @@ export function renderCounterCard(
 				});
 				const track = goalWrap.createDiv({ cls: "kompteur-progress-track" });
 				const fill = track.createDiv({ cls: "kompteur-progress-fill" });
-				fill.style.width = `${progress.percent}%`;
+				fill.setCssProps({ width: `${progress.percent}%` });
 			}
 		}
 	} else {
@@ -565,7 +565,7 @@ export function renderCounterCard(
 
 				const track = goalWrap.createDiv({ cls: "kompteur-progress-track" });
 				const fill = track.createDiv({ cls: "kompteur-progress-fill" });
-				fill.style.width = `${progress.percent}%`;
+				fill.setCssProps({ width: `${progress.percent}%` });
 			}
 		}
 	}
@@ -611,17 +611,21 @@ export function renderCounterCard(
 			});
 
 			if (hasCustomColor && action.color) {
-				btn.style.backgroundColor = action.color;
-				btn.style.color = getContrastTextColor(action.color);
-				btn.style.borderColor = "transparent";
+				btn.setCssProps({
+					"background-color": action.color,
+					color: getContrastTextColor(action.color),
+					"border-color": "transparent",
+				});
 			}
 
-			btn.addEventListener("click", async (e) => {
+			btn.addEventListener("click", (e) => {
 				e.stopPropagation();
-				const res = await store.applyAction(counter.id, action.expression);
-				if (res.error) {
-					new Notice(res.error);
-				}
+				void (async () => {
+					const res = await store.applyAction(counter.id, action.expression);
+					if (res.error) {
+						new Notice(res.error);
+					}
+				})();
 			});
 		}
 	}

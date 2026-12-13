@@ -1,7 +1,6 @@
 import {
 	Editor,
 	getLanguage,
-	moment,
 	Notice,
 	Plugin,
 	TAbstractFile,
@@ -29,12 +28,7 @@ export default class KompteurPlugin extends Plugin {
 	storage!: KompteurStorageManager;
 
 	async onload(): Promise<void> {
-		setLanguageDetector(() => {
-			if (typeof getLanguage === "function") {
-				return getLanguage();
-			}
-			return typeof moment?.locale === "function" ? moment.locale() : "en";
-		});
+		setLanguageDetector(() => getLanguage());
 
 		this.store = new CounterStore(
 			() => this.loadData(),
@@ -246,7 +240,7 @@ export default class KompteurPlugin extends Plugin {
 		}
 
 		if (leaf) {
-			workspace.revealLeaf(leaf);
+			await workspace.revealLeaf(leaf);
 		}
 	}
 }

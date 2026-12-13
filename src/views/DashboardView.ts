@@ -407,9 +407,11 @@ export class KompteurDashboardView extends ItemView {
 			type: "button",
 			text: t("dashboard.loadExamples"),
 		});
-		sampleBtn.addEventListener("click", async () => {
-			await this.store.seedExamples();
-			new Notice(t("dashboard.examplesAdded"));
+		sampleBtn.addEventListener("click", () => {
+			void (async () => {
+				await this.store.seedExamples();
+				new Notice(t("dashboard.examplesAdded"));
+			})();
 		});
 	}
 }

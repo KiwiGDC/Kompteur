@@ -322,6 +322,7 @@ export interface App {
 			file: TFile,
 			fn: (frontmatter: Record<string, unknown>) => void
 		) => Promise<void>;
+		trashFile: (file: TAbstractFile) => Promise<boolean>;
 	};
 	metadataCache: {
 		getFileCache: (file: TFile) => { frontmatter?: Record<string, unknown> } | null;
@@ -425,6 +426,12 @@ export function createMockApp(): App & { __state: InMemoryVaultState } {
 				if (entry) {
 					fn(entry.frontmatter);
 				}
+			},
+			trashFile: async (file: TAbstractFile) => {
+				const p = normalizePath(file.path);
+				state.files.delete(p);
+				state.trashedPaths.push(p);
+				return true;
 			},
 		},
 		metadataCache: {

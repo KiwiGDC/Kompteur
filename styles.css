@@ -109,9 +109,9 @@
 	height: 14px;
 }
 
-.kompteur-search-input {
+.kompteur-dashboard .kompteur-search-wrap input.kompteur-search-input {
 	width: 100%;
-	padding-left: 30px !important;
+	padding-left: 30px;
 }
 
 .kompteur-filter-select {
@@ -250,8 +250,9 @@
 	opacity: 1;
 }
 
-.kompteur-tool-btn {
-	padding: 4px !important;
+.kompteur-card button.kompteur-tool-btn,
+.kompteur-progress-only button.kompteur-tool-btn {
+	padding: 4px;
 	border-radius: 4px;
 }
 
@@ -260,8 +261,10 @@
 	height: 14px;
 }
 
-.kompteur-danger-icon:hover {
-	color: var(--text-error) !important;
+.kompteur-card button.kompteur-danger-icon:hover,
+.kompteur-progress-only button.kompteur-danger-icon:hover,
+.kompteur-modal button.kompteur-danger-icon:hover {
+	color: var(--text-error);
 }
 
 /* --- Card Body & Value --- */
@@ -273,7 +276,8 @@
 	padding: 4px 0;
 }
 
-.kompteur-card-value {
+.kompteur-card .kompteur-card-value,
+.kompteur-card button.kompteur-card-value {
 	font-size: 2em;
 	font-weight: 700;
 	line-height: 1.15;
@@ -284,18 +288,18 @@
 	transition: background-color 120ms ease;
 	text-align: center;
 	word-break: break-word;
-	background: transparent !important;
-	border: none !important;
-	box-shadow: none !important;
-	height: auto !important;
+	background: transparent;
+	border: none;
+	box-shadow: none;
+	height: auto;
 }
 
-.kompteur-card-value.is-editable {
+.kompteur-card button.kompteur-card-value.is-editable {
 	cursor: pointer;
 }
 
-.kompteur-card-value.is-editable:hover {
-	background: var(--background-modifier-hover) !important;
+.kompteur-card button.kompteur-card-value.is-editable:hover {
+	background: var(--background-modifier-hover);
 }
 
 .kompteur-card-bounds {
@@ -804,8 +808,8 @@
 	border-color: var(--interactive-accent);
 }
 
-.kompteur-clear-color-btn {
-	padding: 2px !important;
+.kompteur-modal button.kompteur-clear-color-btn {
+	padding: 2px;
 }
 
 .kompteur-clear-color-btn svg {
@@ -813,8 +817,8 @@
 	height: 12px;
 }
 
-.kompteur-action-expr-input.is-invalid {
-	border-color: var(--text-error) !important;
+.kompteur-modal input.kompteur-action-expr-input.is-invalid {
+	border-color: var(--text-error);
 }
 
 .kompteur-action-row-controls {
@@ -934,10 +938,10 @@
 	background: var(--background-secondary);
 }
 
-.kompteur-seg-btn {
-	border: none !important;
-	border-radius: 0 !important;
-	box-shadow: none !important;
+.kompteur-modal .kompteur-segmented button.kompteur-seg-btn {
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
 	padding: 5px 12px;
 	font-size: 0.85em;
 	font-weight: 500;
@@ -946,7 +950,7 @@
 	cursor: pointer;
 }
 
-.kompteur-seg-btn.is-active {
+.kompteur-modal .kompteur-segmented button.kompteur-seg-btn.is-active {
 	background: var(--interactive-accent);
 	color: var(--text-on-accent);
 }
@@ -1015,12 +1019,12 @@
 	gap: 6px;
 }
 
-.kompteur-mini-link {
-	background: transparent !important;
-	box-shadow: none !important;
-	border: none !important;
-	padding: 0 4px !important;
-	height: auto !important;
+.kompteur-modal button.kompteur-mini-link {
+	background: transparent;
+	box-shadow: none;
+	border: none;
+	padding: 0 4px;
+	height: auto;
 	font-size: 0.78em;
 	color: var(--interactive-accent);
 	cursor: pointer;
@@ -1195,15 +1199,15 @@
 	opacity: 1;
 }
 
-.kompteur-progress-only-bar {
+.kompteur-progress-only button.kompteur-progress-only-bar {
 	position: relative;
 	width: 100%;
-	height: 20px !important;
-	padding: 0 !important;
-	border-radius: 999px !important;
-	border: 1px solid var(--background-modifier-border) !important;
-	background: var(--background-secondary) !important;
-	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+	height: 20px;
+	padding: 0;
+	border-radius: 999px;
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-secondary);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
 	overflow: hidden;
 	cursor: pointer;
 	display: flex;
@@ -1211,16 +1215,16 @@
 	justify-content: center;
 }
 
-.kompteur-progress-only-bar.is-readonly {
+.kompteur-progress-only button.kompteur-progress-only-bar.is-readonly {
 	cursor: default;
 }
 
-.kompteur-progress-only-bar.is-unconfigured {
-	border-style: dashed !important;
+.kompteur-progress-only button.kompteur-progress-only-bar.is-unconfigured {
+	border-style: dashed;
 }
 
-.kompteur-progress-only-bar:not(.is-readonly):hover {
-	border-color: var(--kompteur-accent) !important;
+.kompteur-progress-only button.kompteur-progress-only-bar:not(.is-readonly):hover {
+	border-color: var(--kompteur-accent);
 }
 
 .kompteur-progress-only-fill {

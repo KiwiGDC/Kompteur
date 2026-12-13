@@ -1044,7 +1044,7 @@ export class CounterStore {
 
 		// Detect legacy v1 shape: has "element" or "controllers"
 		if ("element" in obj || "controllers" in obj) {
-			return this.convertLegacyV1Counter(obj as LegacyV1Counter);
+			return this.convertLegacyV1Counter(obj);
 		}
 
 		return this.normalizeCounter(obj);

@@ -142,4 +142,40 @@ if (typeof HTMLElement !== "undefined") {
 			}
 		};
 	}
+
+	if (!proto.setCssProps) {
+		proto.setCssProps = function (
+			this: HTMLElement,
+			props: Record<string, string>
+		) {
+			for (const [key, val] of Object.entries(props)) {
+				this.style.setProperty(key, val);
+			}
+		};
+	}
+
+	if (!proto.setCssStyles) {
+		proto.setCssStyles = function (
+			this: HTMLElement,
+			styles: Partial<CSSStyleDeclaration>
+		) {
+			Object.assign(this.style, styles);
+		};
+	}
+}
+
+if (typeof globalThis !== "undefined" && typeof document !== "undefined") {
+	const g = globalThis as unknown as Record<string, unknown>;
+	if (!g.createEl) {
+		g.createEl = function (
+			tag: string,
+			o?: DomElementInfo | string,
+			callback?: (el: HTMLElement) => void
+		) {
+			const el = document.createElement(tag);
+			applyDomInfo(el, o);
+			if (callback) callback(el);
+			return el;
+		};
+	}
 }

@@ -335,7 +335,7 @@ export class CounterEditorModal extends Modal {
 					},
 				});
 				if (preset.value) {
-					btn.style.backgroundColor = preset.value;
+					btn.setCssProps({ "background-color": preset.value });
 				} else {
 					btn.addClass("is-default");
 				}
@@ -358,7 +358,7 @@ export class CounterEditorModal extends Modal {
 				},
 			});
 			if (this.colorVal && !isPreset) {
-				pickerWrap.style.backgroundColor = this.colorVal;
+				pickerWrap.setCssProps({ "background-color": this.colorVal });
 				pickerWrap.addClass("has-custom");
 			}
 			const pickerIcon = pickerWrap.createSpan({ cls: "kompteur-picker-icon" });
@@ -371,7 +371,7 @@ export class CounterEditorModal extends Modal {
 			});
 			pickerInput.addEventListener("input", () => {
 				this.colorVal = pickerInput.value;
-				pickerWrap.style.backgroundColor = this.colorVal;
+				pickerWrap.setCssProps({ "background-color": this.colorVal });
 				pickerWrap.addClass("is-selected", "has-custom");
 				swatches
 					.querySelectorAll(".kompteur-color-swatch.is-selected")
@@ -499,7 +499,9 @@ export class CounterEditorModal extends Modal {
 			text: isEdit ? t("editor.saveBtn") : t("editor.createBtn"),
 			cls: "mod-cta",
 		});
-		saveBtn.addEventListener("click", () => this.handleSubmit());
+		saveBtn.addEventListener("click", () => {
+			void this.handleSubmit();
+		});
 	}
 
 	private renderModeSection(): void {
