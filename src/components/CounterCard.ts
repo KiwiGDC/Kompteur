@@ -18,6 +18,7 @@ import { buildKompteurCodeBlock } from "../parser";
 import { ConfirmModal } from "../modals/ConfirmModal";
 import { CounterEditorModal } from "../modals/CounterEditorModal";
 import { SetValueModal } from "../modals/SetValueModal";
+import { insertOrShowSnippet } from "../modals/SnippetModal";
 import { t } from "../i18n";
 
 export interface CounterCardRenderOptions {
@@ -78,7 +79,7 @@ function renderProgressOnlyCard(
 	stopLivePreviewIntercept(wrap);
 
 	if (counter.color) {
-		wrap.style.setProperty("--kompteur-accent", counter.color);
+		wrap.setCssProps({ "--kompteur-accent": counter.color });
 	}
 
 	let percent = 0;
@@ -151,27 +152,27 @@ function renderProgressOnlyCard(
 				new CounterEditorModal(app, store, { counter: fresh }).open();
 			});
 
-			const copyBtn = tools.createEl("button", {
+			const insertBtn = tools.createEl("button", {
 				type: "button",
 				cls: "clickable-icon kompteur-tool-btn",
 				attr: {
-					"aria-label": t("card.copyProgressBlockTooltip"),
-					title: t("card.copyProgressBlockTooltip"),
+					"aria-label": t("card.insertProgressBlockTooltip"),
+					title: t("card.insertProgressBlockTooltip"),
 				},
 			});
-			setIcon(copyBtn, "code");
-			copyBtn.addEventListener("click", async (e) => {
+			setIcon(insertBtn, "code");
+			insertBtn.addEventListener("click", (e) => {
 				e.stopPropagation();
 				const snippet = buildKompteurCodeBlock({
 					id: counter.id,
 					displayStyle: "progress",
 				});
-				try {
-					await navigator.clipboard.writeText(snippet);
-					new Notice(t("card.copyProgressNotice", { title: counter.title }));
-				} catch {
-					new Notice(`ID: ${counter.id}`);
-				}
+				insertOrShowSnippet(
+					app,
+					`${snippet}\n`,
+					t("card.insertProgressBlockTooltip"),
+					t("card.insertProgressNotice", { title: counter.title })
+				);
 			});
 
 			if (showDelete) {
@@ -222,7 +223,7 @@ function renderProgressOnlyCard(
 	});
 
 	const fill = barBtn.createDiv({ cls: "kompteur-progress-only-fill" });
-	fill.style.width = `${hasTarget ? percent : 0}%`;
+	fill.setCssProps({ width: `${hasTarget ? percent : 0}%` });
 
 	if (!showLabel) {
 		barBtn.createSpan({
@@ -283,7 +284,7 @@ export function renderCounterCard(
 	stopLivePreviewIntercept(card);
 
 	if (counter.color) {
-		card.style.setProperty("--kompteur-accent", counter.color);
+		card.setCssProps({ "--kompteur-accent": counter.color });
 		card.addClass("has-custom-color");
 	}
 
@@ -377,17 +378,17 @@ export function renderCounterCard(
 			}
 		);
 
-		addToolIcon("code", t("card.copyBlockTooltip"), async () => {
+		addToolIcon("code", t("card.insertBlockTooltip"), () => {
 			const snippet = buildKompteurCodeBlock({
 				id: counter.id,
 				displayStyle: counter.displayStyle,
 			});
-			try {
-				await navigator.clipboard.writeText(snippet);
-				new Notice(t("card.copyBlockNotice", { title: counter.title }));
-			} catch {
-				new Notice(`ID: ${counter.id}`);
-			}
+			insertOrShowSnippet(
+				app,
+				`${snippet}\n`,
+				t("card.insertBlockTooltip"),
+				t("card.insertBlockNotice", { title: counter.title })
+			);
 		});
 
 		addToolIcon("pencil", t("card.editTooltip"), () => {
@@ -496,7 +497,7 @@ export function renderCounterCard(
 				});
 				const track = goalWrap.createDiv({ cls: "kompteur-progress-track" });
 				const fill = track.createDiv({ cls: "kompteur-progress-fill" });
-				fill.style.width = `${progress.percent}%`;
+				fill.setCssProps({ width: `${progress.percent}%` });
 			}
 		}
 	} else {
@@ -564,7 +565,7 @@ export function renderCounterCard(
 
 				const track = goalWrap.createDiv({ cls: "kompteur-progress-track" });
 				const fill = track.createDiv({ cls: "kompteur-progress-fill" });
-				fill.style.width = `${progress.percent}%`;
+				fill.setCssProps({ width: `${progress.percent}%` });
 			}
 		}
 	}
@@ -610,17 +611,20 @@ export function renderCounterCard(
 			});
 
 			if (hasCustomColor && action.color) {
-				btn.style.backgroundColor = action.color;
-				btn.style.color = getContrastTextColor(action.color);
-				btn.style.borderColor = "transparent";
+				btn.setCssProps({
+					"--kompteur-btn-bg": action.color,
+					"--kompteur-btn-fg": getContrastTextColor(action.color),
+				});
 			}
 
-			btn.addEventListener("click", async (e) => {
+			btn.addEventListener("click", (e) => {
 				e.stopPropagation();
-				const res = await store.applyAction(counter.id, action.expression);
-				if (res.error) {
-					new Notice(res.error);
-				}
+				void (async () => {
+					const res = await store.applyAction(counter.id, action.expression);
+					if (res.error) {
+						new Notice(res.error);
+					}
+				})();
 			});
 		}
 	}

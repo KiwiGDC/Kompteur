@@ -37,9 +37,11 @@ export class ConfirmModal extends Modal {
 			text: this.options.confirmText ?? t("common.confirm"),
 			cls: this.options.isDanger ? "mod-warning" : "mod-cta",
 		});
-		confirmBtn.addEventListener("click", async () => {
-			await this.options.onConfirm();
-			this.close();
+		confirmBtn.addEventListener("click", () => {
+			void (async () => {
+				await this.options.onConfirm();
+				this.close();
+			})();
 		});
 	}
 

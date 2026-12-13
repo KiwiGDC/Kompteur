@@ -108,14 +108,19 @@ export class SetValueModal extends Modal {
 			cls: "mod-cta",
 		});
 
-		form.addEventListener("submit", async (evt) => {
+		form.addEventListener("submit", (evt) => {
 			evt.preventDefault();
-			const result = await this.store.setValue(this.counter.id, this.inputEl.value);
-			if (result.error) {
-				new Notice(result.error);
-				return;
-			}
-			this.close();
+			void (async () => {
+				const result = await this.store.setValue(
+					this.counter.id,
+					this.inputEl.value
+				);
+				if (result.error) {
+					new Notice(result.error);
+					return;
+				}
+				this.close();
+			})();
 		});
 
 		window.setTimeout(() => {
@@ -210,14 +215,19 @@ export class SetValueModal extends Modal {
 			cls: "mod-cta",
 		});
 
-		form.addEventListener("submit", async (evt) => {
+		form.addEventListener("submit", (evt) => {
 			evt.preventDefault();
-			const result = await this.store.setValue(this.counter.id, this.inputEl.value);
-			if (result.error) {
-				new Notice(result.error);
-				return;
-			}
-			this.close();
+			void (async () => {
+				const result = await this.store.setValue(
+					this.counter.id,
+					this.inputEl.value
+				);
+				if (result.error) {
+					new Notice(result.error);
+					return;
+				}
+				this.close();
+			})();
 		});
 
 		window.setTimeout(() => {

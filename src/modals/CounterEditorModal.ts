@@ -335,7 +335,7 @@ export class CounterEditorModal extends Modal {
 					},
 				});
 				if (preset.value) {
-					btn.style.backgroundColor = preset.value;
+					btn.setCssProps({ "--kompteur-swatch-bg": preset.value });
 				} else {
 					btn.addClass("is-default");
 				}
@@ -358,7 +358,7 @@ export class CounterEditorModal extends Modal {
 				},
 			});
 			if (this.colorVal && !isPreset) {
-				pickerWrap.style.backgroundColor = this.colorVal;
+				pickerWrap.setCssProps({ "--kompteur-swatch-bg": this.colorVal });
 				pickerWrap.addClass("has-custom");
 			}
 			const pickerIcon = pickerWrap.createSpan({ cls: "kompteur-picker-icon" });
@@ -371,7 +371,7 @@ export class CounterEditorModal extends Modal {
 			});
 			pickerInput.addEventListener("input", () => {
 				this.colorVal = pickerInput.value;
-				pickerWrap.style.backgroundColor = this.colorVal;
+				pickerWrap.setCssProps({ "--kompteur-swatch-bg": this.colorVal });
 				pickerWrap.addClass("is-selected", "has-custom");
 				swatches
 					.querySelectorAll(".kompteur-color-swatch.is-selected")
@@ -430,27 +430,38 @@ export class CounterEditorModal extends Modal {
 				return;
 			}
 
-			const noteDatalistId = `kompteur-notes-${Date.now()}`;
-			const noteList = this.linkedFieldsContainer.createEl("datalist");
-			noteList.id = noteDatalistId;
-			for (const file of this.app.vault.getMarkdownFiles()) {
-				noteList.createEl("option", { attr: { value: file.path } });
-			}
-
 			const linkGrid = this.linkedFieldsContainer.createDiv({
 				cls: "kompteur-editor-grid-2",
 			});
 
-			const noteInput = this.createCompactField(
-				linkGrid,
-				t("editor.linkedNotePath"),
-				this.linkedNotePath,
-				t("editor.linkedNotePathPlaceholder"),
-				(v) => {
-					this.linkedNotePath = v;
-				}
-			);
-			noteInput.setAttr("list", noteDatalistId);
+			const noteField = linkGrid.createDiv({ cls: "kompteur-field" });
+			const noteHead = noteField.createDiv({ cls: "kompteur-field-head" });
+			noteHead.createEl("label", {
+				text: t("editor.linkedNotePath"),
+				cls: "kompteur-field-label",
+			});
+			const activeFile = this.app.workspace.getActiveFile();
+			if (activeFile) {
+				const useActiveBtn = noteHead.createEl("button", {
+					type: "button",
+					text: t("editor.useActiveNote"),
+					cls: "kompteur-mini-link",
+				});
+				useActiveBtn.addEventListener("click", () => {
+					this.linkedNotePath = activeFile.path;
+					noteInput.value = activeFile.path;
+				});
+			}
+			const noteInput = noteField.createEl("input", {
+				type: "text",
+				placeholder: t("editor.linkedNotePathPlaceholder"),
+			});
+			noteInput.value = this.linkedNotePath;
+			const syncNotePath = () => {
+				this.linkedNotePath = noteInput.value;
+			};
+			noteInput.addEventListener("input", syncNotePath);
+			noteInput.addEventListener("change", syncNotePath);
 
 			this.createCompactField(
 				linkGrid,
@@ -488,7 +499,9 @@ export class CounterEditorModal extends Modal {
 			text: isEdit ? t("editor.saveBtn") : t("editor.createBtn"),
 			cls: "mod-cta",
 		});
-		saveBtn.addEventListener("click", () => this.handleSubmit());
+		saveBtn.addEventListener("click", () => {
+			void this.handleSubmit();
+		});
 	}
 
 	private renderModeSection(): void {

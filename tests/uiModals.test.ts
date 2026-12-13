@@ -14,6 +14,7 @@ import {
 	KompteurBlockRenderChild,
 	renderKompteurDataBlock,
 } from "../src/processors/KompteurBlockProcessor";
+import { insertOrShowSnippet } from "../src/modals/SnippetModal";
 import { setLanguage } from "../src/i18n";
 import type KompteurPlugin from "../src/main";
 
@@ -182,6 +183,8 @@ describe("Modals, SettingsTab, Card & Block extra coverage", () => {
 		} as unknown as KompteurPlugin;
 
 		const tab = new KompteurSettingTab(app, fakePlugin);
+		const defs = tab.getSettingDefinitions();
+		expect(defs.length).toBeGreaterThan(5);
 		tab.display();
 
 		// Switch language dropdown to English
@@ -361,5 +364,27 @@ describe("Modals, SettingsTab, Card & Block extra coverage", () => {
 			dataEl
 		);
 		expect(dataEl.querySelector("details summary")?.textContent).toContain("2");
+	});
+
+	it("insertOrShowSnippet inserts into active editor or opens SnippetModal without clipboard API", () => {
+		const mockApp = createMockApp();
+		const app = mockApp as unknown as App;
+
+		// 1. With active editor -> inserts directly
+		mockApp.__state.hasActiveEditor = true;
+		insertOrShowSnippet(app, "```kompteur\nid: test\n```", "Snippet", "Inserted!");
+		expect(mockApp.__state.insertedTexts).toHaveLength(1);
+		expect(notices[notices.length - 1]).toBe("Inserted!");
+
+		// 2. Without active editor -> opens selectable SnippetModal
+		mockApp.__state.hasActiveEditor = false;
+		insertOrShowSnippet(app, "```kompteur\nid: test\n```", "Snippet", "Inserted!");
+		const textarea = document.body.querySelector<HTMLTextAreaElement>(
+			".kompteur-snippet-textarea"
+		);
+		expect(textarea?.value).toContain("id: test");
+		document.body
+			.querySelector<HTMLButtonElement>(".kompteur-snippet-modal .mod-cta")
+			?.click();
 	});
 });

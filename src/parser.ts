@@ -1,4 +1,4 @@
-import { CounterAction, CounterKind, DateDisplayMode, KompteurBlockConfig } from "./types";
+import { CounterAction, CounterKind, KompteurBlockConfig } from "./types";
 import { createActionId, isValidExpression, parseLocaleNumber } from "./math";
 import { isValidDateExpression, normalizeIsoDate } from "./dateMath";
 

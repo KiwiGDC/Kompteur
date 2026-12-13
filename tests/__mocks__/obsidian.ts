@@ -282,6 +282,18 @@ export class TFile extends TAbstractFile {
 	}
 }
 
+export class TFolder extends TAbstractFile {
+	children: TAbstractFile[] = [];
+
+	constructor(path = "", children: TAbstractFile[] = []) {
+		super();
+		this.path = normalizePath(path);
+		const parts = this.path.split("/");
+		this.name = parts[parts.length - 1] ?? "";
+		this.children = children;
+	}
+}
+
 export interface WorkspaceLeaf {
 	app?: App;
 }
@@ -298,12 +310,19 @@ export interface App {
 	};
 	workspace: {
 		openLinkText: (link: string, source: string, newLeaf: boolean) => Promise<void>;
+		getActiveFile: () => TFile | null;
+		activeEditor?: {
+			editor?: {
+				replaceSelection: (text: string) => void;
+			};
+		} | null;
 	};
 	fileManager: {
 		processFrontMatter: (
 			file: TFile,
 			fn: (frontmatter: Record<string, unknown>) => void
 		) => Promise<void>;
+		trashFile: (file: TAbstractFile) => Promise<boolean>;
 	};
 	metadataCache: {
 		getFileCache: (file: TFile) => { frontmatter?: Record<string, unknown> } | null;
@@ -315,6 +334,9 @@ export interface InMemoryVaultState {
 	folders: Set<string>;
 	openedLinks: string[];
 	trashedPaths: string[];
+	activeFile: TFile | null;
+	insertedTexts: string[];
+	hasActiveEditor: boolean;
 }
 
 export function createMockApp(): App & { __state: InMemoryVaultState } {
@@ -323,6 +345,26 @@ export function createMockApp(): App & { __state: InMemoryVaultState } {
 		folders: new Set(),
 		openedLinks: [],
 		trashedPaths: [],
+		activeFile: null,
+		insertedTexts: [],
+		hasActiveEditor: false,
+	};
+
+	const workspaceObj: App["workspace"] = {
+		openLinkText: async (link: string) => {
+			state.openedLinks.push(link);
+		},
+		getActiveFile: () => state.activeFile,
+		get activeEditor() {
+			if (!state.hasActiveEditor) return null;
+			return {
+				editor: {
+					replaceSelection: (text: string) => {
+						state.insertedTexts.push(text);
+					},
+				},
+			};
+		},
 	};
 
 	return {
@@ -332,7 +374,21 @@ export function createMockApp(): App & { __state: InMemoryVaultState } {
 				Array.from(state.files.values()).map((entry) => entry.file),
 			getAbstractFileByPath: (rawPath: string) => {
 				const p = normalizePath(rawPath);
-				return state.files.get(p)?.file ?? null;
+				const fileEntry = state.files.get(p);
+				if (fileEntry) return fileEntry.file;
+
+				// Return TFolder populated with its direct children when folder exists
+				const prefix = `${p}/`;
+				const children: TAbstractFile[] = [];
+				for (const [filePath, entry] of state.files.entries()) {
+					if (filePath.startsWith(prefix)) {
+						children.push(entry.file);
+					}
+				}
+				if (state.folders.has(p) || children.length > 0) {
+					return new TFolder(p, children);
+				}
+				return null;
 			},
 			read: async (file: TFile) => {
 				return state.files.get(normalizePath(file.path))?.content ?? "";
@@ -359,11 +415,7 @@ export function createMockApp(): App & { __state: InMemoryVaultState } {
 				state.trashedPaths.push(p);
 			},
 		},
-		workspace: {
-			openLinkText: async (link: string) => {
-				state.openedLinks.push(link);
-			},
-		},
+		workspace: workspaceObj,
 		fileManager: {
 			processFrontMatter: async (
 				file: TFile,
@@ -374,6 +426,12 @@ export function createMockApp(): App & { __state: InMemoryVaultState } {
 				if (entry) {
 					fn(entry.frontmatter);
 				}
+			},
+			trashFile: async (file: TAbstractFile) => {
+				const p = normalizePath(file.path);
+				state.files.delete(p);
+				state.trashedPaths.push(p);
+				return true;
 			},
 		},
 		metadataCache: {

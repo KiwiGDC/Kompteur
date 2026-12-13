@@ -5,6 +5,7 @@ import {
 	detectObsidianLanguage,
 	getResolvedLanguage,
 	setLanguage,
+	setLanguageDetector,
 	t,
 } from "../src/i18n";
 import { formatDateDeltaLabel } from "../src/dateMath";
@@ -17,16 +18,16 @@ describe("i18n (fr / en)", () => {
 	});
 
 	it("strictly falls back to English for unsupported Obsidian languages", () => {
-		window.localStorage.setItem("language", "de");
+		setLanguageDetector(() => "de");
 		expect(detectObsidianLanguage()).toBe("en");
 
-		window.localStorage.setItem("language", "es");
+		setLanguageDetector(() => "es");
 		expect(detectObsidianLanguage()).toBe("en");
 
-		window.localStorage.setItem("language", "fr");
+		setLanguageDetector(() => "fr");
 		expect(detectObsidianLanguage()).toBe("fr");
 
-		window.localStorage.removeItem("language");
+		setLanguageDetector(null);
 	});
 
 	it("translates and interpolates placeholders in both French and English", () => {

@@ -57,7 +57,8 @@ describe("DOM / UI integration tests", () => {
 
 		const actionBtn = host.querySelector<HTMLButtonElement>(".kompteur-action-btn");
 		expect(actionBtn?.textContent).toBe("+10");
-		expect(actionBtn?.style.color).toMatch(/#111111|rgb\(17,\s*17,\s*17\)/);
+		expect(actionBtn?.style.getPropertyValue("--kompteur-btn-fg")).toBe("#111111");
+		expect(actionBtn?.style.getPropertyValue("--kompteur-btn-bg")).toBe("#fde047");
 
 		actionBtn?.click();
 		await Promise.resolve();

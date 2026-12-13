@@ -174,9 +174,11 @@ export class KompteurBlockRenderChild extends MarkdownRenderChild {
 			text: t("block.createNow"),
 			cls: "mod-cta",
 		});
-		quickBtn.addEventListener("click", async () => {
-			const created = await this.store.create(defaults);
-			new Notice(t("block.createdNotice", { title: created.title }));
+		quickBtn.addEventListener("click", () => {
+			void (async () => {
+				const created = await this.store.create(defaults);
+				new Notice(t("block.createdNotice", { title: created.title }));
+			})();
 		});
 
 		const configBtn = btns.createEl("button", {
