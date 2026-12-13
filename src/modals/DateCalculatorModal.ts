@@ -1,4 +1,4 @@
-import { App, Modal, Notice, setIcon } from "obsidian";
+import { App, Modal, setIcon } from "obsidian";
 import { CounterStore } from "../store";
 import {
 	addDuration,
@@ -9,6 +9,7 @@ import {
 	getTodayIso,
 } from "../dateMath";
 import { CounterEditorModal } from "./CounterEditorModal";
+import { insertOrShowSnippet } from "./SnippetModal";
 import { t, TranslationKey } from "../i18n";
 
 type CalcTab = "diff" | "offset";
@@ -202,11 +203,11 @@ export class DateCalculatorModal extends Modal {
 
 			const footer = resultBox.createDiv({ cls: "kompteur-date-calc-actions" });
 
-			const copyBtn = footer.createEl("button", {
+			const insertBtn = footer.createEl("button", {
 				type: "button",
-				text: t("dateCalc.copySummary"),
+				text: t("dateCalc.insertSummary"),
 			});
-			copyBtn.addEventListener("click", async () => {
+			insertBtn.addEventListener("click", () => {
 				const summary = `${formatHumanDate(
 					this.startDateIso,
 					locale
@@ -216,12 +217,12 @@ export class DateCalculatorModal extends Modal {
 					"dateDelta.businessShort",
 					{ count: diff.businessDays }
 				)})`;
-				try {
-					await navigator.clipboard.writeText(summary);
-					new Notice(t("dateCalc.summaryCopied"));
-				} catch {
-					new Notice(summary);
-				}
+				insertOrShowSnippet(
+					this.app,
+					summary,
+					t("dateCalc.insertSummary"),
+					t("dateCalc.summaryInserted")
+				);
 			});
 
 			const createBtn = footer.createEl("button", {
@@ -447,17 +448,17 @@ export class DateCalculatorModal extends Modal {
 
 			const footer = resultBox.createDiv({ cls: "kompteur-date-calc-actions" });
 
-			const copyIsoBtn = footer.createEl("button", {
+			const insertIsoBtn = footer.createEl("button", {
 				type: "button",
-				text: t("dateCalc.copyDate", { date: targetIso }),
+				text: t("dateCalc.insertDate", { date: targetIso }),
 			});
-			copyIsoBtn.addEventListener("click", async () => {
-				try {
-					await navigator.clipboard.writeText(targetIso);
-					new Notice(t("dateCalc.dateCopied", { date: targetIso }));
-				} catch {
-					new Notice(targetIso);
-				}
+			insertIsoBtn.addEventListener("click", () => {
+				insertOrShowSnippet(
+					this.app,
+					targetIso,
+					t("dateCalc.insertDate", { date: targetIso }),
+					t("dateCalc.dateInserted", { date: targetIso })
+				);
 			});
 
 			const createBtn = footer.createEl("button", {

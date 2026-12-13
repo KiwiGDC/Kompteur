@@ -122,11 +122,6 @@ export function getDayOfWeek(d: CalendarDate): number {
 	return new Date(toUtcMs(d)).getUTCDay();
 }
 
-export function isWeekend(d: CalendarDate): boolean {
-	const dow = getDayOfWeek(d);
-	return dow === 0 || dow === 6;
-}
-
 /**
  * Adds a signed number of calendar days without DST drift.
  */

@@ -18,6 +18,7 @@ import { buildKompteurCodeBlock } from "../parser";
 import { ConfirmModal } from "../modals/ConfirmModal";
 import { CounterEditorModal } from "../modals/CounterEditorModal";
 import { SetValueModal } from "../modals/SetValueModal";
+import { insertOrShowSnippet } from "../modals/SnippetModal";
 import { t } from "../i18n";
 
 export interface CounterCardRenderOptions {
@@ -151,27 +152,27 @@ function renderProgressOnlyCard(
 				new CounterEditorModal(app, store, { counter: fresh }).open();
 			});
 
-			const copyBtn = tools.createEl("button", {
+			const insertBtn = tools.createEl("button", {
 				type: "button",
 				cls: "clickable-icon kompteur-tool-btn",
 				attr: {
-					"aria-label": t("card.copyProgressBlockTooltip"),
-					title: t("card.copyProgressBlockTooltip"),
+					"aria-label": t("card.insertProgressBlockTooltip"),
+					title: t("card.insertProgressBlockTooltip"),
 				},
 			});
-			setIcon(copyBtn, "code");
-			copyBtn.addEventListener("click", async (e) => {
+			setIcon(insertBtn, "code");
+			insertBtn.addEventListener("click", (e) => {
 				e.stopPropagation();
 				const snippet = buildKompteurCodeBlock({
 					id: counter.id,
 					displayStyle: "progress",
 				});
-				try {
-					await navigator.clipboard.writeText(snippet);
-					new Notice(t("card.copyProgressNotice", { title: counter.title }));
-				} catch {
-					new Notice(`ID: ${counter.id}`);
-				}
+				insertOrShowSnippet(
+					app,
+					`${snippet}\n`,
+					t("card.insertProgressBlockTooltip"),
+					t("card.insertProgressNotice", { title: counter.title })
+				);
 			});
 
 			if (showDelete) {
@@ -377,17 +378,17 @@ export function renderCounterCard(
 			}
 		);
 
-		addToolIcon("code", t("card.copyBlockTooltip"), async () => {
+		addToolIcon("code", t("card.insertBlockTooltip"), () => {
 			const snippet = buildKompteurCodeBlock({
 				id: counter.id,
 				displayStyle: counter.displayStyle,
 			});
-			try {
-				await navigator.clipboard.writeText(snippet);
-				new Notice(t("card.copyBlockNotice", { title: counter.title }));
-			} catch {
-				new Notice(`ID: ${counter.id}`);
-			}
+			insertOrShowSnippet(
+				app,
+				`${snippet}\n`,
+				t("card.insertBlockTooltip"),
+				t("card.insertBlockNotice", { title: counter.title })
+			);
 		});
 
 		addToolIcon("pencil", t("card.editTooltip"), () => {

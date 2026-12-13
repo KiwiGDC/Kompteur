@@ -10,32 +10,37 @@ const DICTS: Record<ResolvedLanguage, TranslationDict> = {
 };
 
 let currentSetting: LanguageSetting = "auto";
+let appLanguageDetector: (() => string | null | undefined) | null = null;
+
+/**
+ * Registers an environment-specific language detector (e.g. Obsidian's native
+ * getLanguage() / moment.locale()) without touching browser localStorage.
+ */
+export function setLanguageDetector(
+	detector: (() => string | null | undefined) | null
+): void {
+	appLanguageDetector = detector;
+}
 
 export function detectObsidianLanguage(): ResolvedLanguage {
 	try {
-		// Obsidian stores the user's chosen UI language in localStorage under "language".
-		// If set to any unsupported language (e.g. "de", "es"), strictly fall back to English.
-		if (typeof window !== "undefined" && window.localStorage) {
-			const stored = window.localStorage.getItem("language");
-			if (stored && stored.trim()) {
-				return stored.trim().toLowerCase().startsWith("fr") ? "fr" : "en";
+		if (appLanguageDetector) {
+			const detected = appLanguageDetector();
+			if (detected && detected.trim()) {
+				return detected.trim().toLowerCase().startsWith("fr") ? "fr" : "en";
 			}
 		}
 		if (typeof navigator !== "undefined" && navigator.language) {
 			return navigator.language.toLowerCase().startsWith("fr") ? "fr" : "en";
 		}
 	} catch {
-		// Fallback cleanly in Node / Vitest environments
+		// Fallback cleanly to English
 	}
 	return "en";
 }
 
 export function setLanguage(lang: LanguageSetting): void {
 	currentSetting = lang;
-}
-
-export function getLanguageSetting(): LanguageSetting {
-	return currentSetting;
 }
 
 export function getResolvedLanguage(): ResolvedLanguage {

@@ -1285,3 +1285,11 @@
 	max-height: 280px;
 	overflow: auto;
 }
+
+.kompteur-snippet-textarea {
+	width: 100%;
+	font-family: var(--font-monospace);
+	font-size: 0.88em;
+	resize: vertical;
+	padding: 8px 10px;
+}

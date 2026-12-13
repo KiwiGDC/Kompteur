@@ -5,6 +5,7 @@ import {
 	stringifyYaml,
 	TAbstractFile,
 	TFile,
+	TFolder,
 } from "obsidian";
 import { Counter } from "./types";
 import { CounterStore, isDateCounter } from "./store";
@@ -110,17 +111,32 @@ export class KompteurStorageManager {
 			}
 		}
 
-		// 2. Folder of dedicated counter notes
-		const folderPrefix = `${this.getCounterFolderPath()}/`;
-		for (const file of this.app.vault.getMarkdownFiles()) {
-			if (!file.path.startsWith(folderPrefix)) continue;
-			const cache = this.app.metadataCache.getFileCache(file);
-			const candidate = counterFromNoteFrontmatter(
-				cache?.frontmatter as Record<string, unknown> | undefined,
-				file.basename
-			);
-			if (candidate) {
-				externalRaw.push(candidate);
+		// 2. Folder of dedicated counter notes (scoped strictly to markdownFolderPath — no full vault enumeration)
+		const collectFolderNotes = (folder: TFolder): TFile[] => {
+			const result: TFile[] = [];
+			for (const child of folder.children) {
+				if (child instanceof TFile && child.extension === "md") {
+					result.push(child);
+				} else if (child instanceof TFolder) {
+					result.push(...collectFolderNotes(child));
+				}
+			}
+			return result;
+		};
+
+		const counterFolder = this.app.vault.getAbstractFileByPath(
+			this.getCounterFolderPath()
+		);
+		if (counterFolder instanceof TFolder) {
+			for (const file of collectFolderNotes(counterFolder)) {
+				const cache = this.app.metadataCache.getFileCache(file);
+				const candidate = counterFromNoteFrontmatter(
+					cache?.frontmatter as Record<string, unknown> | undefined,
+					file.basename
+				);
+				if (candidate) {
+					externalRaw.push(candidate);
+				}
 			}
 		}
 

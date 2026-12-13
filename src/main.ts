@@ -1,4 +1,13 @@
-import { Editor, Notice, Plugin, TAbstractFile, TFile, WorkspaceLeaf } from "obsidian";
+import {
+	Editor,
+	getLanguage,
+	moment,
+	Notice,
+	Plugin,
+	TAbstractFile,
+	TFile,
+	WorkspaceLeaf,
+} from "obsidian";
 import { CounterStore } from "./store";
 import { KompteurStorageManager } from "./storage";
 import { KompteurDashboardView, VIEW_TYPE_KOMPTEUR } from "./views/DashboardView";
@@ -13,13 +22,20 @@ import { DateCalculatorModal } from "./modals/DateCalculatorModal";
 import { SetValueModal } from "./modals/SetValueModal";
 import { buildKompteurCodeBlock } from "./parser";
 import { downloadCountersJSON, promptImportCountersJSON } from "./io";
-import { t } from "./i18n";
+import { setLanguageDetector, t } from "./i18n";
 
 export default class KompteurPlugin extends Plugin {
 	store!: CounterStore;
 	storage!: KompteurStorageManager;
 
 	async onload(): Promise<void> {
+		setLanguageDetector(() => {
+			if (typeof getLanguage === "function") {
+				return getLanguage();
+			}
+			return typeof moment?.locale === "function" ? moment.locale() : "en";
+		});
+
 		this.store = new CounterStore(
 			() => this.loadData(),
 			(data) => this.saveData(data)
