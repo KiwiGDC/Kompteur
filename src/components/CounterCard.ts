@@ -612,9 +612,8 @@ export function renderCounterCard(
 
 			if (hasCustomColor && action.color) {
 				btn.setCssProps({
-					"background-color": action.color,
-					color: getContrastTextColor(action.color),
-					"border-color": "transparent",
+					"--kompteur-btn-bg": action.color,
+					"--kompteur-btn-fg": getContrastTextColor(action.color),
 				});
 			}
 

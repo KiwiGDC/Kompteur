@@ -442,6 +442,12 @@
 	background: color-mix(in srgb, var(--text-error) 26%, transparent);
 }
 
+.kompteur-action-btn.has-custom-color {
+	background-color: var(--kompteur-btn-bg);
+	color: var(--kompteur-btn-fg);
+	border-color: transparent;
+}
+
 .kompteur-action-btn.has-custom-color:hover {
 	filter: brightness(1.08);
 }
@@ -647,6 +653,7 @@
 	padding: 0;
 	border-radius: 999px;
 	border: 2px solid transparent;
+	background-color: var(--kompteur-swatch-bg, var(--interactive-accent));
 	cursor: pointer;
 	transition: transform 110ms ease, border-color 110ms ease;
 }
@@ -692,6 +699,7 @@
 
 .kompteur-color-picker-swatch.has-custom {
 	border-style: solid;
+	background: var(--kompteur-swatch-bg);
 }
 
 .kompteur-color-picker-swatch:hover {

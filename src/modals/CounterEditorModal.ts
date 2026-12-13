@@ -335,7 +335,7 @@ export class CounterEditorModal extends Modal {
 					},
 				});
 				if (preset.value) {
-					btn.setCssProps({ "background-color": preset.value });
+					btn.setCssProps({ "--kompteur-swatch-bg": preset.value });
 				} else {
 					btn.addClass("is-default");
 				}
@@ -358,7 +358,7 @@ export class CounterEditorModal extends Modal {
 				},
 			});
 			if (this.colorVal && !isPreset) {
-				pickerWrap.setCssProps({ "background-color": this.colorVal });
+				pickerWrap.setCssProps({ "--kompteur-swatch-bg": this.colorVal });
 				pickerWrap.addClass("has-custom");
 			}
 			const pickerIcon = pickerWrap.createSpan({ cls: "kompteur-picker-icon" });
@@ -371,7 +371,7 @@ export class CounterEditorModal extends Modal {
 			});
 			pickerInput.addEventListener("input", () => {
 				this.colorVal = pickerInput.value;
-				pickerWrap.setCssProps({ "background-color": this.colorVal });
+				pickerWrap.setCssProps({ "--kompteur-swatch-bg": this.colorVal });
 				pickerWrap.addClass("is-selected", "has-custom");
 				swatches
 					.querySelectorAll(".kompteur-color-swatch.is-selected")
