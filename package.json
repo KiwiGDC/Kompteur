@@ -19,7 +19,7 @@
 		"kompteur",
 		"tracker"
 	],
-	"author": "KiwiGDC",
+	"author": "Yghore",
 	"license": "MIT",
 	"devDependencies": {
 		"@types/node": "^22.0.0",
